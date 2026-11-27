@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع البحثي العلمي | Final Task</title>
+    <!-- استدعاء خط عربي احترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* متغيرات الألوان للوضع الفاتح */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            --primary-color: #2a5298;
+            --primary-hover: #1e3c72;
+            --secondary-color: #4a5568;
+            --secondary-hover: #2d3748;
+            --welcome-bg: #e8f4fd;
+            --welcome-border: #2a5298;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --border-color: #e2e8f0;
+        }
+
+        /* متغيرات الألوان للوضع الداكن (Dark Mode) */
+        body.dark-mode {
+            --bg-color: #121826;
+            --text-color: #e2e8f0;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #475569;
+            --secondary-hover: #334155;
+            --welcome-bg: #1e3a5f;
+            --welcome-border: #3b82f6;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* الترويسة */
+        header {
+            background: var(--header-bg);
+            color: #ffffff;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* المحتوى الرئيسي والبطاقات */
+        main {
+            flex: 1;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* الأزرار التفاعلية */
+        .buttons-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Cairo', sans-serif;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #ffffff;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        /* صندوق رسالة الترحيب */
+        .welcome-box {
+            margin-top: 1.2rem;
+            padding: 1rem 1.2rem;
+            background-color: var(--welcome-bg);
+            border-right: 4px solid var(--welcome-border);
+            border-radius: 8px;
+            font-weight: 600;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* قائمة الأهداف */
+        ul {
+            padding-right: 1.5rem;
+        }
+
+        ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* التذييل */
+        footer {
+            background-color: var(--card-bg);
+            text-align: center;
+            padding: 1.2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <h1>الموقع البحثي العلمي</h1>
+            <p>مشروع التكليف النهائي - تنسيق وتفاعل صفحات الويب</p>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+
+        <!-- قسم الأزرار التفاعلية -->
+        <section class="card">
+            <h2>العناصر التفاعلية</h2>
+            <div class="buttons-group">
+                <!-- زر رسالة الترحيب -->
+                <button id="welcomeBtn" class="btn btn-primary">عرض رسالة الترحيب</button>
+                
+                <!-- زر تغيير لون الخلفية -->
+                <button id="themeBtn" class="btn btn-secondary">تفعيل الوضع الداكن</button>
+            </div>
+            <!-- مكان ظهور نص الترحيب -->
+            <div id="welcomeMessage" class="welcome-box hidden"></div>
+        </section>
+
+        <!-- بطاقة مقدمة البحث -->
+        <section class="card">
+            <h2>مقدمة البحث العلمي</h2>
+            <p>هذا النص يمثل مقطعاً بحثياً توضيحياً يعرض أهمية تقنيات الويب الحديثة (CSS & JavaScript) في تنظيم ونشر المعرفة العلمية وتوفير تجربة مريحة وسلسة للزائر.</p>
+        </section>
+
+        <!-- بطاقة أهداف المشروع -->
+        <section class="card">
+            <h2>أهداف المشروع</h2>
+            <ul>
+                <li>تحسين التنسيق البصري واختيار ألوان متناسقة ومريحة.</li>
+                <li>إضافة تفاعل حركي بسيط باستخدام JavaScript.</li>
+                <li>رفع المستودع بشكل كامل على منصة GitHub.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2024 - مشروع Final Task</p>
+        </div>
+    </footer>
+
+    <!-- أكواد JavaScript والتفاعل -->
+    <script>
+        // 1. التفاعل الأساسي: عرض/إخفاء رسالة الترحيب عند النقر على الزر
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        welcomeBtn.addEventListener('click', function() {
+            if (welcomeMessage.classList.contains('hidden')) {
+                welcomeMessage.textContent = 'أهلاً وسهلاً بك في موقعنا البحثي! نرجو لك تجربة ممتعة وقراءة مفيدة.';
+                welcomeMessage.classList.remove('hidden');
+                welcomeBtn.textContent = 'إخفاء رسالة الترحيب';
+            } else {
+                welcomeMessage.classList.add('hidden');
+                welcomeBtn.textContent = 'عرض رسالة الترحيب';
+            }
+        });
+
+        // 2. التفاعل الاختياري: التبديل بين الوضع الفاتح والداكن
+        const themeBtn = document.getElementById('themeBtn');
+
+        themeBtn.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeBtn.textContent = 'تفعيل الوضع الفاتح';
+            } else {
+                themeBtn.textContent = 'تفعيل الوضع الداكن';
+            }
+        });
+    </script>
+</body>
+</html>
